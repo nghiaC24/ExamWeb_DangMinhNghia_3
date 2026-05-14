@@ -1,0 +1,62 @@
+﻿@model ExamWeb_DangMinhNghia.Models.DiaNhac
+
+<div class="container mt-4">
+    <div class="card" style="max-width: 500px; border-color: #ffa500;">
+        <div class="card-header bg-white border-0">
+            <h3 class="text-dark">Cập nhật</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Update" method="post">
+                <!-- Ẩn ID để gửi về Controller -->
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Tựa đề</label>
+                    <input asp-for="TuaCD" class="form-control" />
+                    <span asp-validation-for="TuaCD" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Nghệ sĩ</label>
+                    <input asp-for="NgheSi" class="form-control" />
+                    <span asp-validation-for="NgheSi" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Thể loại</label><br />
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="TrongNuoc" value="true" />
+                        <label class="form-check-label">Trong nước</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="TrongNuoc" value="false" />
+                        <label class="form-check-label">Ngoài nước</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Số lượng</label>
+                    <input asp-for="SoLuong" class="form-control" type="number" />
+                    <span asp-validation-for="SoLuong" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted small">Giá bán</label>
+                    <input asp-for="GiaBan" class="form-control" />
+                    <span asp-validation-for="GiaBan" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary px-4">Update</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,56 @@
+﻿@model IEnumerable<ExamWeb_DangMinhNghia.Models.DiaNhac>
+
+<div class="container">
+    <h2 class="text-center text-primary fw-bold mt-3 mb-3">DANH SÁCH ĐĨA NHẠC</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="text-end mb-2">
+        <a asp-action="Add" class="btn btn-primary">➕ Thêm mới</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-light text-center">
+            <tr>
+                <th>Tựa CD</th>
+                <th>Thể loại</th>
+                <th>Giá bán</th>
+                <th>Số lượng</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TuaCD</td>
+                    <td class="text-center">@(item.TrongNuoc ? "Việt Nam" : "Nước ngoài")</td>
+                    <td class="text-end">@item.GiaBan.ToString("N0") đ</td>
+                    <td class="text-center">@item.SoLuong</td>
+                    <td class="text-center">
+                        <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa đĩa nhạc này?')">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="p-3 mb-5" style="background-color: #e0f2f1; border: 1px solid #b2dfdb;">
+        <span class="text-secondary fw-bold">
+            Thống kê: Có tất cả <span class="text-primary">@Model.Count()</span> loại CD -
+            <span class="text-primary">@Model.Sum(x => x.SoLuong)</span> đĩa nhạc trong cửa hàng
+        </span>
+    </div>
+</div>
